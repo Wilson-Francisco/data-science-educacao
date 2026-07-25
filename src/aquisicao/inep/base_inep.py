@@ -1,15 +1,15 @@
 import abc
-import typing
-import pandas as pd
-from pathlib import Path
-from src.aquisicao.base_etl import BaseETL
-import urllib
-from bs4 import BeautifulSoup
-from pathlib import Path
-import requests
 import os
+import typing
+import urllib
+from pathlib import Path
 
+import pandas as pd
+import requests
+from bs4 import BeautifulSoup
 
+from src.aquisicao.base_etl import BaseETL
+from src.utils.web import download_dados_web
 
 class BaseINEPETL(BaseETL, abc.ABC):
     """
@@ -65,7 +65,13 @@ class BaseINEPETL(BaseETL, abc.ABC):
 
 
 
-
+    def download_conteudo(self) -> None:
+        """
+        Realiza o download dos dadosda INEP para uma pasta local
+        """
+        for arq, link in self.dicionario_para_baixar():
+            caminho_arq = self.caminho_saida / arq
+            download_dados_web(caminho_arq, link)
 
 
     @abc.abstractmethod
@@ -81,20 +87,3 @@ class BaseINEPETL(BaseETL, abc.ABC):
         Transforma os dados e os adequa para os formatos de saida de interesse
         """
 
-  
-    def load(self) -> None:
-        """
-        Exporta os dados transformados
-        """
-        for arq, df in self.dados_saida.items():
-            df.to_parquet(self.caminho_saida / arq, index=False)
-
-
-
-    def pipeline(self) -> None:
-        """
-        Executa o pipeline completo de tratamento de dados
-        """
-        self.extract()
-        self.transform()
-        self.load()
