@@ -24,6 +24,8 @@ class BaseINEPETL(BaseETL, abc.ABC):
 
     URL: str = "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/"
 
+    _url: str
+
 
     def __init__(self, entrada: str, saida: str, base: str, criar_caminho: bool = True) -> None:
         """
@@ -74,14 +76,17 @@ class BaseINEPETL(BaseETL, abc.ABC):
             download_dados_web(caminho_arq, link)
 
 
+
+    @abc.abstractmethod
     def extract(self) -> None:
         """
         Extrai os dados do objeto
         """
+        
         pass
 
 
-
+    @abc.abstractmethod
     def transform(self) -> None:
         """
         Transforma os dados e os adequa para os formatos de saida de interesse
