@@ -74,16 +74,17 @@ class BaseINEPETL(BaseETL, abc.ABC):
             download_dados_web(caminho_arq, link)
 
 
-    @abc.abstractmethod
     def extract(self) -> None:
         """
         Extrai os dados do objeto
         """
+        pass
 
 
-    @abc.abstractmethod
+
     def transform(self) -> None:
         """
         Transforma os dados e os adequa para os formatos de saida de interesse
         """
+        pass
 
